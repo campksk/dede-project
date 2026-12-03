@@ -13,7 +13,7 @@ WEIGHTS = Path(__file__).resolve().with_name("v4_best.pt")
 CLASSES = ("car", "pickup", "motorcycle", "bus", "truck")
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 CSV_FIELDS = ("image", "annotated_image", *CLASSES, "total")
-BATCH_SIZE = 8
+BATCH_SIZE = 1024
 
 
 def find_images(source: Path) -> tuple[Path, list[Path]]:
