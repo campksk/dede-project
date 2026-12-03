@@ -2,6 +2,5 @@ cctv_images
 __pycache__
 Bangkok_Vehicle_Labels_YOLO.zip
 predict/
-cctv_quality_output/
 predict_output/
 data/
