@@ -43,4 +43,4 @@ Notebook ใช้ CPU และแสดงตัวอย่างภาพพ
 ```
 
 ## Insight Analysis
-แยกต่างหากใน Folder `Insight` ใน Folder จะ Python Script เพื่อใช้วิเคราะห์ , IPYNB Notebook สำหรับควบคุมลำดับการทำงาน และ CSV ของไฟล์ที่ทำการวิเคราห์มาแล้ว อ่านต่อใน MD ภายใน Folder
+แยกต่างหากใน Folder `insight` ใน Folder จะ Python Script เพื่อใช้วิเคราะห์ , IPYNB Notebook สำหรับควบคุมลำดับการทำงาน และ CSV ของไฟล์ที่ทำการวิเคราห์มาแล้ว อ่านต่อใน MD ภายใน Folder
