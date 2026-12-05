@@ -1,18 +1,17 @@
 """
 Bangkok CCTV - Local Data Preparation & Image Quality Check
 Run from VS Code:
-    python cctv_quality_pipeline.py
+    python clean/cctv_quality_pipeline.py
 
 Expected project structure:
     project_folder/
-    ├── cctv_quality_pipeline.py
-    ├── cctv_images/
-    │   ├── 11/
-    │   │   ├── image_....jpg
-    │   │   └── ...
-    │   ├── 500/
-    │   └── ...
-    └── 2110403_2026s1_Project_CEDT.csv
+    ├── clean/
+    │   └── cctv_quality_pipeline.py
+    └── data/
+        ├── cctv_info.csv
+        └── images/
+            ├── 11/
+            └── ...
 
 The script does not modify or delete original images.
 It excludes confirmed blank/constant images from the cleaned metadata.
@@ -28,12 +27,14 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
+if __package__:
+    from .dataset_paths import CAMERA_CSV, IMAGE_DIR, PROJECT_DIR
+else:
+    from dataset_paths import CAMERA_CSV, IMAGE_DIR, PROJECT_DIR
+
 # --------------------------- CONFIGURATION ---------------------------
 
-BASE_DIR = Path(__file__).resolve().parent
-IMAGE_DIR = BASE_DIR / "cctv_images"
-CAMERA_CSV = BASE_DIR / "2110403_2026s1_Project_CEDT.csv"
-OUTPUT_DIR = BASE_DIR / "cctv_quality_output"
+OUTPUT_DIR = PROJECT_DIR / "cctv_quality_output"
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp"}
 TEST_PATTERN_CANDIDATE_LIMIT = 200
@@ -52,7 +53,7 @@ EXCLUDE_TEST_PATTERN_CANDIDATES = True
 def extract_camera_id(image_path: Path) -> str:
     """Use the immediate parent folder as camera_id; fall back to filename prefix."""
     parent_name = image_path.parent.name
-    if parent_name and parent_name.lower() != "cctv_images":
+    if image_path.parent != IMAGE_DIR:
         return str(parent_name)
 
     match = re.match(r"(\d+)", image_path.stem)
@@ -104,7 +105,7 @@ def load_camera_info(csv_path: Path) -> pd.DataFrame | None:
 def assess_image(image_path: Path) -> dict:
     """Calculate basic image-quality metrics and a test-pattern candidate flag."""
     result = {
-        "file_path": str(image_path.resolve()),
+        "file_path": image_path.relative_to(PROJECT_DIR).as_posix(),
         "file_exists": image_path.exists(),
         "image_readable": False,
         "width": np.nan,
@@ -237,7 +238,7 @@ def create_contact_sheet(candidate_df: pd.DataFrame, output_path: Path,
     draw = ImageDraw.Draw(sheet)
 
     for idx, (_, row) in enumerate(candidates.iterrows()):
-        image = cv2.imread(row["file_path"])
+        image = cv2.imread(str(PROJECT_DIR / row["file_path"]))
         if image is None:
             continue
 
@@ -278,7 +279,7 @@ def main():
     if not IMAGE_DIR.exists():
         raise FileNotFoundError(
             f"Image folder not found: {IMAGE_DIR}\n"
-            "Put this script beside the cctv_images folder."
+            "Run cctv_dataset_download.py to download the CCTV images."
         )
 
     image_paths = sorted(
@@ -287,7 +288,7 @@ def main():
     )
 
     if not image_paths:
-        raise RuntimeError(f"No image files found under: {IMAGE_DIR}")
+        raise RuntimeError(f"No image files found under: {IMAGE_DIR}. Run cctv_dataset_download.py first.")
 
     print(f"Found images: {len(image_paths):,}")
     print("Scanning images. This may take several minutes...")

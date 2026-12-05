@@ -13,9 +13,12 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import label
 
+if __package__:
+    from .dataset_paths import PROJECT_DIR, metadata_image_path
+else:
+    from dataset_paths import PROJECT_DIR, metadata_image_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "cctv_quality_output"
+OUTPUT_DIR = PROJECT_DIR / "cctv_quality_output"
 SOURCE_PATH = OUTPUT_DIR / "cleaned_image_metadata.csv"
 OUTPUT_PATH = OUTPUT_DIR / "glare_review_candidates.csv"
 BRIGHTNESS_THRESHOLD = 245
@@ -27,7 +30,7 @@ def is_night(timestamp: str) -> bool:
     return hour < 6 or hour >= 18
 
 
-def glare_component_pixels(image_path: str) -> int:
+def glare_component_pixels(image_path: Path) -> int:
     with Image.open(image_path) as source:
         gray = np.asarray(source.convert("L"))
 
@@ -58,7 +61,7 @@ def main() -> None:
     for record in records:
         if not is_night(record["timestamp"]):
             continue
-        component_pixels = glare_component_pixels(record["file_path"])
+        component_pixels = glare_component_pixels(metadata_image_path(record))
         if component_pixels >= MIN_COMPONENT_PIXELS:
             record["glare_component_pixels"] = component_pixels
             candidates.append(record)

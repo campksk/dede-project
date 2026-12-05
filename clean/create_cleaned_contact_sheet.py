@@ -7,10 +7,13 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+if __package__:
+    from .dataset_paths import PROJECT_DIR, metadata_image_path
+else:
+    from dataset_paths import PROJECT_DIR, metadata_image_path
 
-BASE_DIR = Path(__file__).resolve().parent
-METADATA_PATH = BASE_DIR / "cctv_quality_output" / "cleaned_image_metadata.csv"
-OUTPUT_PATH = BASE_DIR / "cctv_quality_output" / "cleaned_images_sample_contact_sheet.jpg"
+METADATA_PATH = PROJECT_DIR / "cctv_quality_output" / "cleaned_image_metadata.csv"
+OUTPUT_PATH = PROJECT_DIR / "cctv_quality_output" / "cleaned_images_sample_contact_sheet.jpg"
 MAX_IMAGES = 100
 COLUMNS = 5
 THUMBNAIL_SIZE = (240, 180)
@@ -37,7 +40,7 @@ def create_contact_sheet(metadata_path: Path, output_path: Path) -> None:
     for index, record in enumerate(samples):
         x = (index % COLUMNS) * thumb_w
         y = (index // COLUMNS) * (thumb_h + LABEL_HEIGHT)
-        image_path = Path(record["file_path"])
+        image_path = metadata_image_path(record)
 
         try:
             with Image.open(image_path) as source:

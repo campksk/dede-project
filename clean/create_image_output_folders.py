@@ -5,9 +5,12 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+if __package__:
+    from .dataset_paths import PROJECT_DIR, metadata_image_path
+else:
+    from dataset_paths import PROJECT_DIR, metadata_image_path
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "cctv_quality_output"
+OUTPUT_DIR = PROJECT_DIR / "cctv_quality_output"
 IMAGE_FOLDERS = OUTPUT_DIR / "image_folders"
 SOURCES = {
     "cleaned_images": OUTPUT_DIR / "cleaned_image_metadata.csv",
@@ -24,7 +27,7 @@ def create_links(folder_name: str, metadata_path: Path) -> tuple[int, int]:
         records = list(csv.DictReader(source_file))
 
     expected_links = {
-        IMAGE_FOLDERS / folder_name / record["camera_id"] / Path(record["file_path"]).name
+        IMAGE_FOLDERS / folder_name / record["camera_id"] / metadata_image_path(record).name
         for record in records
     }
     category_folder = IMAGE_FOLDERS / folder_name
@@ -35,9 +38,12 @@ def create_links(folder_name: str, metadata_path: Path) -> tuple[int, int]:
                 existing_link.unlink()
 
     for record in records:
-        image_path = Path(record["file_path"])
+        image_path = metadata_image_path(record)
         link_path = IMAGE_FOLDERS / folder_name / record["camera_id"] / image_path.name
         link_path.parent.mkdir(parents=True, exist_ok=True)
+
+        if link_path.is_symlink() and link_path.resolve() != image_path.resolve():
+            link_path.unlink()
 
         if link_path.exists() or link_path.is_symlink():
             skipped += 1

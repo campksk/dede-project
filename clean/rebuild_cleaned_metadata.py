@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import csv
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_DIR = BASE_DIR / "cctv_quality_output"
+if __package__:
+    from .dataset_paths import PROJECT_DIR, metadata_image_path
+else:
+    from dataset_paths import PROJECT_DIR, metadata_image_path
+
+OUTPUT_DIR = PROJECT_DIR / "cctv_quality_output"
 QUALITY_REPORT = OUTPUT_DIR / "image_quality_report.csv"
 CLEANED_METADATA = OUTPUT_DIR / "cleaned_image_metadata.csv"
 EXCLUDED_REPORT = OUTPUT_DIR / "excluded_blank_or_test_pattern_images.csv"
@@ -32,7 +35,7 @@ def is_test_pattern(record: dict[str, str]) -> bool:
             and saturation_ratio > 0.40):
         return False
 
-    with Image.open(record["file_path"]) as source:
+    with Image.open(metadata_image_path(record)) as source:
         image = np.asarray(source.convert("RGB"))
     height = image.shape[0]
     bar_roi = image[int(height * 0.12): max(int(height * 0.12) + 1,
@@ -60,6 +63,7 @@ def main() -> None:
         fieldnames = reader.fieldnames
 
     for record in records:
+        record["file_path"] = metadata_image_path(record).relative_to(PROJECT_DIR).as_posix()
         record["test_pattern_candidate"] = str(is_test_pattern(record))
 
     cleaned = [record for record in records if not is_excluded(record)]
