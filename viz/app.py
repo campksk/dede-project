@@ -586,6 +586,12 @@ def _render_heatmap_subtab(
     base_map_style: str,
 ) -> None:
     """Render PyDeck HeatmapLayer weighted by mean_vehicles alongside Top 10 cameras."""
+    show_heatmap_pins = st.toggle(
+        "Show Camera Pins",
+        value=False,
+        key="heatmap_show_cam_pins",
+    )
+
     cam_records = cam_df[
         [
             "position",
@@ -598,6 +604,42 @@ def _render_heatmap_subtab(
             "tooltip_line3",
         ]
     ].to_dict(orient="records")
+
+    if show_heatmap_pins:
+        camera_layer = pdk.Layer(
+            "ScatterplotLayer",
+            data=cam_records,
+            id="traffic-cameras",
+            get_position="position",
+            get_radius="radius_m",
+            get_fill_color="bts_fill_color",
+            get_line_color=(
+                [255, 255, 255, 160]
+                if base_map_style == BASE_MAP_STYLES["Dark"]
+                else [20, 20, 20, 160]
+            ),
+            line_width_min_pixels=0.5,
+            stroked=True,
+            opacity=0.65,
+            radius_min_pixels=2.5,
+            radius_max_pixels=5,
+            pickable=True,
+            auto_highlight=True,
+        )
+    else:
+        camera_layer = pdk.Layer(
+            "ScatterplotLayer",
+            data=cam_records,
+            id="traffic-cameras",
+            get_position="position",
+            get_radius="radius_m",
+            get_fill_color=[0, 0, 0, 0],
+            stroked=False,
+            radius_min_pixels=4,
+            radius_max_pixels=6,
+            pickable=True,
+            auto_highlight=True,
+        )
 
     layers: list[pdk.Layer] = [
         pdk.Layer(
@@ -618,21 +660,7 @@ def _render_heatmap_subtab(
                 [189, 0, 38],
             ],
         ),
-        pdk.Layer(
-            "ScatterplotLayer",
-            data=cam_records,
-            id="traffic-cameras",
-            get_position="position",
-            get_radius="radius_m",
-            get_fill_color="bts_fill_color",
-            get_line_color=[255, 255, 255, 210] if base_map_style == BASE_MAP_STYLES["Dark"] else [20, 20, 20, 210],
-            line_width_min_pixels=1.0,
-            stroked=True,
-            radius_min_pixels=5,
-            radius_max_pixels=24,
-            pickable=True,
-            auto_highlight=True,
-        ),
+        camera_layer,
     ]
     if overlay_bts:
         bts_layer = _bts_overlay_layer(bts_df, selected_lines, pickable=True)
@@ -647,77 +675,18 @@ def _render_heatmap_subtab(
         tooltip=_standard_deck_tooltip(),
     )
     bts_note = BTS_LEGEND_NOTE if overlay_bts else ""
-    map_caption = (
-        f"Heatmap weighted by mean vehicles/image; circle color = nearest BTS line, "
-        f"size = sqrt(mean vehicles){bts_note}."
-    )
-
-    _render_map_column(deck, map_caption)
-
-    st.markdown("**Top 10 Busiest Cameras (Filtered)**")
-    st.dataframe(
-        _top_busiest_cameras_df(cam_df),
-        hide_index=True,
-        use_container_width=True,
-    )
-
-
-def _render_hexagon_subtab(
-    cam_df: pd.DataFrame,
-    bts_df: pd.DataFrame,
-    selected_lines: list[str],
-    overlay_bts: bool,
-    base_map_style: str,
-) -> None:
-    """Render 3D PyDeck HexagonLayer showing CCTV camera density per 500 m bin."""
-    hex_df = cam_df[["longitude", "latitude", "mean_vehicles"]].copy()
-    layers: list[pdk.Layer] = [
-        pdk.Layer(
-            "HexagonLayer",
-            data=hex_df,
-            id="traffic-hexagons",
-            get_position=["longitude", "latitude"],
-            radius=500,
-            elevation_scale=15,
-            elevation_range=[0, 1000],
-            coverage=0.85,
-            extruded=True,
-            pickable=True,
-            auto_highlight=True,
-            color_range=[
-                [255, 255, 178],
-                [254, 204, 92],
-                [253, 141, 60],
-                [240, 59, 32],
-                [189, 0, 38],
-            ],
+    if show_heatmap_pins:
+        map_caption = (
+            f"Heatmap weighted by mean vehicles/image; camera pins colored by nearest BTS line{bts_note}."
         )
-    ]
-    if overlay_bts:
-        bts_layer = _bts_overlay_layer(bts_df, selected_lines, pickable=False)
-        if bts_layer is not None:
-            layers.append(bts_layer)
-
-    hex_tooltip = {
-        "html": (
-            "<b>Hexagon Bin (500 m radius)</b><br/>"
-            "CCTV Cameras in Bin: {elevationValue}"
-        ),
-        "style": TOOLTIP_STYLE,
-    }
-    deck = pdk.Deck(
-        layers=layers,
-        initial_view_state=_compute_view_state(cam_df, pitch=40.0),
-        map_style=base_map_style,
-        height=580,
-        tooltip=hex_tooltip,
-    )
-    bts_note = BTS_LEGEND_NOTE if overlay_bts else ""
-    map_caption = f"3D 500 m hexagonal bins: height and color reflect CCTV camera density (pitch = 40°){bts_note}."
+    else:
+        map_caption = (
+            f"Heatmap weighted by mean vehicles/image (hover camera locations for details; "
+            f"enable Show Camera Pins to display markers){bts_note}."
+        )
 
     _render_map_column(deck, map_caption)
 
-    st.caption("Hexagon column height and color reflect CCTV camera density (camera count) within each 500 m bin.")
     st.markdown("**Top 10 Busiest Cameras (Filtered)**")
     st.dataframe(
         _top_busiest_cameras_df(cam_df),
@@ -849,7 +818,7 @@ def render_tab1_spatial(
     num_top_clusters: int,
     kde_bandwidth: float,
 ) -> None:
-    """Render Tab 1: live KPIs and 4 inner spatial analysis sub-tabs."""
+    """Render Tab 1: live KPIs and 3 inner spatial analysis sub-tabs."""
     st.subheader("Bangkok CCTV Traffic × Transit Spatial Explorer")
     if filtered_df.empty:
         st.warning("No CCTV images match the current sidebar filters. Try widening your filter criteria.")
@@ -897,8 +866,8 @@ def render_tab1_spatial(
         delta_color="off",
     )
 
-    sub_dbscan, sub_heat, sub_hex, sub_kde = st.tabs(
-        ["DBSCAN Clusters", "Traffic Heatmap", "3D Hexagon Map", "KDE Density"]
+    sub_dbscan, sub_heat, sub_kde = st.tabs(
+        ["DBSCAN Clusters", "Traffic Heatmap", "KDE Density"]
     )
     with sub_dbscan:
         _render_dbscan_subtab(
@@ -913,14 +882,6 @@ def render_tab1_spatial(
         )
     with sub_heat:
         _render_heatmap_subtab(
-            cam_df=cam_df,
-            bts_df=bts_df,
-            selected_lines=selected_lines,
-            overlay_bts=overlay_bts,
-            base_map_style=base_map_style,
-        )
-    with sub_hex:
-        _render_hexagon_subtab(
             cam_df=cam_df,
             bts_df=bts_df,
             selected_lines=selected_lines,
