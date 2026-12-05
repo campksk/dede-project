@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.3.*/dist/index.js'></script>
+    <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.3.*/dist/stylesheet.css />
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+
+#deck-container .error_text {
+  color: red;
+  background: none;
+  position: absolute;
+  z-index: 100;
+}
+    </style>
+  </head>
+  <body>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "latitude": 13.7619776,
+    "longitude": 100.5319069,
+    "zoom": 10
+  },
+  "layers": [
+    {
+      "@@type": "ScatterplotLayer",
+      "autoHighlight": true,
+      "data": [
+        {
+          "camera_id": 11,
+          "density": 98.23,
+          "density_norm": 0.453,
+          "fill_color": [
+            238,
+            223,
+            161,
+            225
+          ],
+          "location_en": "Traffic Lights near Soi Rajavithi  6 on Rajavithi  Road",
+          "position": [
+            100.54106,
+            13.76363
+          ],
+          "radius_m": 261.51140456327437
+        },
+        {
+          "camera_id": 18,
+          "density": 82.68,
+          "density_norm": 0.367,
+          "fill_color": [
+            210,
+            220,
+            191,
+            225
+          ],
+          "location_en": "Saphan Daeng Intersection",
+          "position": [
+            100.52995,
+            13.79339
+          ],
+          "radius_m": 246.11102621439827
+        },
+        {
+          "camera_id": 26,
+          "density": 56.49,
+          "density_norm": 0.223,
+          "fill_color": [
+            157,
+            207,
+            228,
+            225
+          ],
+          "location_en": "Near Pao Leng Pharmacy on Mahai Sawan Road (Inbound)",
+          "position": [
+            100.48853,
+            13.70289
+          ],
+          "radius_m": 220.18084385590225
+        },
+        {
+          "camera_id": 32,
+          "density": 74.18,
+          "density_norm": 0.321,
+          "fill_color": [
+            194,
+            219,
+            208,
+            225
+          ],
+          "location_en": "Bang Yi Rue Intersection  on Phetkasem Road",
+          "position": [
+            100.48711,
+            13.72726
+          ],
+          "radius_m": 237.6920341668767
+        },
+        {
+          "camera_id": 36,
+          "density": 64.68,
+          "density_norm": 0.268,
+          "fill_color": [
+            177,
+            218,
+            226,
+            225
+          ],
+          "location_en": "Near the police box and BRT Ratchapruek Station on Ratchapruek Road",
+          "position": [
+            100.47785,
+            13.71497
+          ],
+          "radius_m": 228.28683007350443
+        },
+        {
+          "camera_id": 68,
+          "density": 159.83,
+          "density_norm": 0.792,
+          "fill_color": [
+            239,
+            95,
+            60,
+            225
+          ],
+          "location_en": "In front of bangkokbank Worachak Branch on Worachak Road",
+          "position": [
+            100.50754,
+            13.74928
+          ],
+          "radius_m": 322.51234516998034
+        },
+        {
+          "camera_id": 70,
+          "density": 176.18,
+          "density_norm": 0.882,
+          "fill_color": [
+            229,
+            65,
+            46,
+            225
+          ],
+          "location_en": "Near Thanachart Bank Public Company Limited,Branch Bang Khunphrom on Sam Sen Road",
+          "position": [
+            100.50275,
+            13.76855
+          ],
+          "radius_m": 338.7018696285715
+        },
+        {
+          "camera_id": 75,
+          "density": 75.96,
+          "density_norm": 0.33,
+          "fill_color": [
+            198,
+            219,
+            204,
+            225
+          ],
+          "location_en": "Under the overpass on Narathiwas Road",
+          "position": [
+            100.5413,
+            13.70057
+          ],
+          "radius_m": 239.453928237521
+        },
+        {
+          "camera_id": 82,
+          "density": 94.18,
+          "density_norm": 0.431,
+          "fill_color": [
+            231,
+            222,
+            169,
+            225
+          ],
+          "location_en": "Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road",
+          "position": [
+            100.54185,
+            13.75352
+          ],
+          "radius_m": 257.50370280485805
+        },
+        {
+          "camera_id": 88,
+          "density": 63.51,
+          "density_norm": 0.262,
+          "fill_color": [
+            175,
+            217,
+            229,
+            225
+          ],
+          "location_en": "Chan-Sathu Pradit Intersection Intersection",
+          "position": [
+            100.52866,
+            13.70591
+          ],
+          "radius_m": 227.12861647818102
+        },
+        {
+          "camera_id": 112,
+          "density": 93.73,
+          "density_norm": 0.428,
+          "fill_color": [
+            230,
+            222,
+            170,
+            225
+          ],
+          "location_en": "near the police box on Thiam Ruam Mit Road",
+          "position": [
+            100.5729,
+            13.76947
+          ],
+          "radius_m": 257.0541858468351
+        },
+        {
+          "camera_id": 118,
+          "density": 103.19,
+          "density_norm": 0.48,
+          "fill_color": [
+            247,
+            223,
+            151,
+            225
+          ],
+          "location_en": "Ratchada-Sutthisan Intersection",
+          "position": [
+            100.57395,
+            13.78979
+          ],
+          "radius_m": 266.4248998761069
+        },
+        {
+          "camera_id": 119,
+          "density": 102.78,
+          "density_norm": 0.478,
+          "fill_color": [
+            247,
+            223,
+            152,
+            225
+          ],
+          "location_en": "Ratchada-Sutthisan Intersection",
+          "position": [
+            100.5741,
+            13.78971
+          ],
+          "radius_m": 266.01843850969846
+        },
+        {
+          "camera_id": 120,
+          "density": 102.11,
+          "density_norm": 0.474,
+          "fill_color": [
+            245,
+            223,
+            153,
+            225
+          ],
+          "location_en": "Ratchada-Sutthisan Intersection",
+          "position": [
+            100.57441,
+            13.78968
+          ],
+          "radius_m": 265.3567650434386
+        },
+        {
+          "camera_id": 123,
+          "density": 149.42,
+          "density_norm": 0.734,
+          "fill_color": [
+            245,
+            116,
+            72,
+            225
+          ],
+          "location_en": "Central barrier near the police box on Ratchadaphisek Road",
+          "position": [
+            100.575,
+            13.80536
+          ],
+          "radius_m": 312.2056132239611
+        },
+        {
+          "camera_id": 124,
+          "density": 150.94,
+          "density_norm": 0.743,
+          "fill_color": [
+            244,
+            112,
+            69,
+            225
+          ],
+          "location_en": "Central barrier near the police box on Ratchadaphisek Road",
+          "position": [
+            100.57475,
+            13.80558
+          ],
+          "radius_m": 313.71105299011293
+        },
+        {
+          "camera_id": 125,
+          "density": 149.3,
+          "density_norm": 0.734,
+          "fill_color": [
+            245,
+            116,
+            72,
+            225
+          ],
+          "location_en": "Central barrier near the police box on Ratchadaphisek Road",
+          "position": [
+            100.5751,
+            13.80547
+          ],
+          "radius_m": 312.0830563256074
+        },
+        {
+          "camera_id": 126,
+          "density": 152.72,
+          "density_norm": 0.753,
+          "fill_color": [
+            244,
+            108,
+            67,
+            225
+          ],
+          "location_en": "Near Soi Lat Phrao 30 on Lat Phrao Road",
+          "position": [
+            100.57528,
+            13.81003
+          ],
+          "radius_m": 315.4716770230568
+        },
+        {
+          "camera_id": 127,
+          "density": 153.48,
+          "density_norm": 0.757,
+          "fill_color": [
+            243,
+            107,
+            66,
+            225
+          ],
+          "location_en": "Near Soi Lat Phrao 30 on Lat Phrao Road",
+          "position": [
+            100.57511,
+            13.81001
+          ],
+          "radius_m": 316.2238124891776
+        },
+        {
+          "camera_id": 135,
+          "density": 81.61,
+          "density_norm": 0.361,
+          "fill_color": [
+            208,
+            220,
+            193,
+            225
+          ],
+          "location_en": "Footbridge in front of Toyota Sure on  Ratchadaphisek Road",
+          "position": [
+            100.57316,
+            13.82394
+          ],
+          "radius_m": 245.0577950953753
+        },
+        {
+          "camera_id": 136,
+          "density": 157.78,
+          "density_norm": 0.78,
+          "fill_color": [
+            240,
+            99,
+            62,
+            225
+          ],
+          "location_en": "Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road",
+          "position": [
+            100.56756,
+            13.80954
+          ],
+          "radius_m": 320.4819680527715
+        },
+        {
+          "camera_id": 137,
+          "density": 157.78,
+          "density_norm": 0.78,
+          "fill_color": [
+            240,
+            99,
+            62,
+            225
+          ],
+          "location_en": "Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road",
+          "position": [
+            100.56754,
+            13.8094
+          ],
+          "radius_m": 320.4856507929818
+        },
+        {
+          "camera_id": 139,
+          "density": 108.59,
+          "density_norm": 0.51,
+          "fill_color": [
+            254,
+            219,
+            141,
+            225
+          ],
+          "location_en": "Footbridge in front of Horwang School on Phahon Yothin Road",
+          "position": [
+            100.56304,
+            13.81817
+          ],
+          "radius_m": 271.76809501652485
+        },
+        {
+          "camera_id": 141,
+          "density": 86.12,
+          "density_norm": 0.386,
+          "fill_color": [
+            216,
+            221,
+            185,
+            225
+          ],
+          "location_en": "Footbridge in front of PTT Public Company Limited near Soi Vibhavadi Rangsit 11 on Vibhavadi Rangsit Road",
+          "position": [
+            100.55845,
+            13.81825
+          ],
+          "radius_m": 249.52119500053834
+        },
+        {
+          "camera_id": 150,
+          "density": 104.4,
+          "density_norm": 0.487,
+          "fill_color": [
+            250,
+            224,
+            149,
+            225
+          ],
+          "location_en": "Footbridge near Samsenwittayalai School on Rama 6 Road",
+          "position": [
+            100.5346,
+            13.78381
+          ],
+          "radius_m": 267.6204695529646
+        },
+        {
+          "camera_id": 158,
+          "density": 58.32,
+          "density_norm": 0.233,
+          "fill_color": [
+            162,
+            211,
+            230,
+            225
+          ],
+          "location_en": "Footbridge near Soi Charoen Nakhon 46 on Charoen Nakhon Road",
+          "position": [
+            100.49658,
+            13.70981
+          ],
+          "radius_m": 221.98611742591794
+        },
+        {
+          "camera_id": 169,
+          "density": 16.72,
+          "density_norm": 0.004,
+          "fill_color": [
+            46,
+            125,
+            183,
+            225
+          ],
+          "location_en": "Footbridge in front of Wat Sao  Hin  Near Soi Wong Sawang 3 on Wong Sawang Road",
+          "position": [
+            100.51776,
+            13.81863
+          ],
+          "radius_m": 180.80036746929846
+        },
+        {
+          "camera_id": 170,
+          "density": 68.12,
+          "density_norm": 0.287,
+          "fill_color": [
+            183,
+            218,
+            220,
+            225
+          ],
+          "location_en": "Footbridge near  Nawati Somdet Ya Hospital on Phahon Yothin Road",
+          "position": [
+            100.54611,
+            13.78402
+          ],
+          "radius_m": 231.69327136820175
+        },
+        {
+          "camera_id": 176,
+          "density": 93.46,
+          "density_norm": 0.427,
+          "fill_color": [
+            230,
+            222,
+            170,
+            225
+          ],
+          "location_en": "Footbridge in front of Chatuchak Park on Phahon Yothin Road",
+          "position": [
+            100.55333,
+            13.80161
+          ],
+          "radius_m": 256.7880007222704
+        },
+        {
+          "camera_id": 177,
+          "density": 92.24,
+          "density_norm": 0.42,
+          "fill_color": [
+            227,
+            222,
+            173,
+            225
+          ],
+          "location_en": "Footbridge in front of Chatuchak Park on Phahon Yothin Road",
+          "position": [
+            100.553,
+            13.80162
+          ],
+          "radius_m": 255.58265848216334
+        },
+        {
+          "camera_id": 178,
+          "density": 96.25,
+          "density_norm": 0.442,
+          "fill_color": [
+            235,
+            222,
+            165,
+            225
+          ],
+          "location_en": "Footbridge in front of  PHYATHAI HOSPITAL 2 on Phahon Yothin Road",
+          "position": [
+            100.54086,
+            13.76938
+          ],
+          "radius_m": 259.54929220829865
+        },
+        {
+          "camera_id": 179,
+          "density": 96.61,
+          "density_norm": 0.444,
+          "fill_color": [
+            235,
+            222,
+            164,
+            225
+          ],
+          "location_en": "Footbridge in front of  PHYATHAI HOSPITAL 2 on Phahon Yothin Road",
+          "position": [
+            100.5407,
+            13.76937
+          ],
+          "radius_m": 259.9096482539784
+        },
+        {
+          "camera_id": 186,
+          "density": 70.18,
+          "density_norm": 0.299,
+          "fill_color": [
+            187,
+            218,
+            216,
+            225
+          ],
+          "location_en": "Directional sign to Rama 3 Bridge on Ratchadaphisek Road",
+          "position": [
+            100.54035,
+            13.69827
+          ],
+          "radius_m": 233.73844513925843
+        },
+        {
+          "camera_id": 188,
+          "density": 67.12,
+          "density_norm": 0.282,
+          "fill_color": [
+            182,
+            218,
+            222,
+            225
+          ],
+          "location_en": "Footbridge near Soi Rama 3 Soi68 on Rama 3 Road",
+          "position": [
+            100.54591,
+            13.7031
+          ],
+          "radius_m": 230.70581783453125
+        },
+        {
+          "camera_id": 194,
+          "density": 89.89,
+          "density_norm": 0.407,
+          "fill_color": [
+            223,
+            221,
+            177,
+            225
+          ],
+          "location_en": "Footbridge near Entrance to Soi Convent on  South Sathorn Road",
+          "position": [
+            100.53598,
+            13.72369
+          ],
+          "radius_m": 253.25139344500755
+        },
+        {
+          "camera_id": 196,
+          "density": 82.86,
+          "density_norm": 0.368,
+          "fill_color": [
+            210,
+            220,
+            191,
+            225
+          ],
+          "location_en": "Footbridge in front of Makro on Narathiwas Road",
+          "position": [
+            100.53647,
+            13.70981
+          ],
+          "radius_m": 246.2871699522554
+        },
+        {
+          "camera_id": 206,
+          "density": 84.03,
+          "density_norm": 0.375,
+          "fill_color": [
+            212,
+            220,
+            189,
+            225
+          ],
+          "location_en": "Footbridge near Soi Narathiwas 20 on Narathiwas Road",
+          "position": [
+            100.53835,
+            13.70545
+          ],
+          "radius_m": 247.4452744398445
+        },
+        {
+          "camera_id": 211,
+          "density": 82.31,
+          "density_norm": 0.365,
+          "fill_color": [
+            209,
+            220,
+            192,
+            225
+          ],
+          "location_en": "Footbridge near Soi Ratchadaphisek 3 on Ratchadaphisek Road",
+          "position": [
+            100.56672,
+            13.76174
+          ],
+          "radius_m": 245.74775868829815
+        },
+        {
+          "camera_id": 212,
+          "density": 93.09,
+          "density_norm": 0.425,
+          "fill_color": [
+            229,
+            222,
+            171,
+            225
+          ],
+          "location_en": "Footbridge near Big C Ratchadaphisek on Ratchadaphisek Road",
+          "position": [
+            100.57165,
+            13.76772
+          ],
+          "radius_m": 256.42518163192545
+        },
+        {
+          "camera_id": 215,
+          "density": 95.04,
+          "density_norm": 0.435,
+          "fill_color": [
+            233,
+            222,
+            167,
+            225
+          ],
+          "location_en": "Footbridge near Soi Ratchadaphisek 7 on Ratchadaphisek Road",
+          "position": [
+            100.57328,
+            13.77275
+          ],
+          "radius_m": 258.3506828117383
+        },
+        {
+          "camera_id": 219,
+          "density": 95.29,
+          "density_norm": 0.437,
+          "fill_color": [
+            233,
+            222,
+            167,
+            225
+          ],
+          "location_en": "Footbridge near Soi Ratchadaphisek 14 on Ratchadaphisek Road",
+          "position": [
+            100.57389,
+            13.78194
+          ],
+          "radius_m": 258.60094268982965
+        },
+        {
+          "camera_id": 224,
+          "density": 135.5,
+          "density_norm": 0.658,
+          "fill_color": [
+            248,
+            151,
+            95,
+            225
+          ],
+          "location_en": "Footbridge near The Criminal Court on  Ratchadaphisek Road",
+          "position": [
+            100.57553,
+            13.81524
+          ],
+          "radius_m": 298.419684789244
+        },
+        {
+          "camera_id": 225,
+          "density": 136.4,
+          "density_norm": 0.663,
+          "fill_color": [
+            247,
+            149,
+            94,
+            225
+          ],
+          "location_en": "Footbridge near The Criminal Court on  Ratchadaphisek Road",
+          "position": [
+            100.57533,
+            13.81523
+          ],
+          "radius_m": 299.3137400685101
+        },
+        {
+          "camera_id": 228,
+          "density": 144.68,
+          "density_norm": 0.708,
+          "fill_color": [
+            246,
+            128,
+            80,
+            225
+          ],
+          "location_en": "In front of Klang Hospital on Luang Road",
+          "position": [
+            100.50944,
+            13.74709
+          ],
+          "radius_m": 307.5118538328422
+        },
+        {
+          "camera_id": 230,
+          "density": 106.99,
+          "density_norm": 0.501,
+          "fill_color": [
+            254,
+            224,
+            144,
+            225
+          ],
+          "location_en": "Entrance to Soi Ranong 2 on Rama 5 Road",
+          "position": [
+            100.52695,
+            13.78793
+          ],
+          "radius_m": 270.18913700231803
+        },
+        {
+          "camera_id": 233,
+          "density": 160.99,
+          "density_norm": 0.798,
+          "fill_color": [
+            238,
+            93,
+            59,
+            225
+          ],
+          "location_en": "Opposite Chitralada Palace on Rama 5 Road",
+          "position": [
+            100.51695,
+            13.76967
+          ],
+          "radius_m": 323.66438307635536
+        },
+        {
+          "camera_id": 239,
+          "density": 89.49,
+          "density_norm": 0.405,
+          "fill_color": [
+            222,
+            221,
+            178,
+            225
+          ],
+          "location_en": "Footbridge near Triamudomsuksa School on Phayathai Road",
+          "position": [
+            100.52987,
+            13.73985
+          ],
+          "radius_m": 252.85345826075826
+        },
+        {
+          "camera_id": 250,
+          "density": 49.48,
+          "density_norm": 0.185,
+          "fill_color": [
+            138,
+            192,
+            220,
+            225
+          ],
+          "location_en": "Footbridge near Soi Phetchaburi 38 on Phetchaburi Road",
+          "position": [
+            100.56598,
+            13.74854
+          ],
+          "radius_m": 213.23184612421613
+        },
+        {
+          "camera_id": 251,
+          "density": 74.92,
+          "density_norm": 0.325,
+          "fill_color": [
+            196,
+            219,
+            206,
+            225
+          ],
+          "location_en": "Footbridge near Dishongsaram Temple on Phetchaburi Road",
+          "position": [
+            100.55148,
+            13.74985
+          ],
+          "radius_m": 238.4270819230274
+        },
+        {
+          "camera_id": 256,
+          "density": 88.96,
+          "density_norm": 0.402,
+          "fill_color": [
+            221,
+            221,
+            179,
+            225
+          ],
+          "location_en": "Footbridge near Soi Phetchaburi 27 on Phetchaburi Road",
+          "position": [
+            100.54403,
+            13.74953
+          ],
+          "radius_m": 252.33252762966498
+        },
+        {
+          "camera_id": 277,
+          "density": 99.68,
+          "density_norm": 0.461,
+          "fill_color": [
+            241,
+            223,
+            158,
+            225
+          ],
+          "location_en": "Footbridge near Soi Rang Nam on Phayathai Road",
+          "position": [
+            100.53867,
+            13.76429
+          ],
+          "radius_m": 262.94404464240654
+        },
+        {
+          "camera_id": 301,
+          "density": 170.87,
+          "density_norm": 0.852,
+          "fill_color": [
+            232,
+            75,
+            51,
+            225
+          ],
+          "location_en": "Aoo Tong Nok Intersection",
+          "position": [
+            100.50944,
+            13.77215
+          ],
+          "radius_m": 333.44759786369775
+        },
+        {
+          "camera_id": 332,
+          "density": 133.51,
+          "density_norm": 0.647,
+          "fill_color": [
+            248,
+            156,
+            99,
+            225
+          ],
+          "location_en": "Rat Cha Wat Intersection",
+          "position": [
+            100.52231,
+            13.77951
+          ],
+          "radius_m": 296.44969273125116
+        },
+        {
+          "camera_id": 363,
+          "density": 141.52,
+          "density_norm": 0.691,
+          "fill_color": [
+            246,
+            136,
+            85,
+            225
+          ],
+          "location_en": "Khatdusit Intersection",
+          "position": [
+            100.52067,
+            13.77652
+          ],
+          "radius_m": 304.37575101815554
+        },
+        {
+          "camera_id": 370,
+          "density": 174.37,
+          "density_norm": 0.872,
+          "fill_color": [
+            230,
+            68,
+            48,
+            225
+          ],
+          "location_en": "Thewet Intersection",
+          "position": [
+            100.50368,
+            13.76962
+          ],
+          "radius_m": 336.91485242145416
+        },
+        {
+          "camera_id": 371,
+          "density": 175.68,
+          "density_norm": 0.879,
+          "fill_color": [
+            229,
+            66,
+            47,
+            225
+          ],
+          "location_en": "Thewet Intersection",
+          "position": [
+            100.50385,
+            13.76951
+          ],
+          "radius_m": 338.20590688864354
+        },
+        {
+          "camera_id": 395,
+          "density": 162.32,
+          "density_norm": 0.805,
+          "fill_color": [
+            238,
+            90,
+            58,
+            225
+          ],
+          "location_en": "Sao Chingcha Intersection",
+          "position": [
+            100.50174,
+            13.7517
+          ],
+          "radius_m": 324.97441029300006
+        },
+        {
+          "camera_id": 411,
+          "density": 134.67,
+          "density_norm": 0.653,
+          "fill_color": [
+            248,
+            153,
+            97,
+            225
+          ],
+          "location_en": "Phra Athit Road",
+          "position": [
+            100.4949,
+            13.76318
+          ],
+          "radius_m": 297.5987440337342
+        },
+        {
+          "camera_id": 412,
+          "density": 134.76,
+          "density_norm": 0.654,
+          "fill_color": [
+            248,
+            153,
+            97,
+            225
+          ],
+          "location_en": "Phra Athit Road",
+          "position": [
+            100.49491,
+            13.76319
+          ],
+          "radius_m": 297.6821103413682
+        },
+        {
+          "camera_id": 413,
+          "density": 148.82,
+          "density_norm": 0.731,
+          "fill_color": [
+            245,
+            118,
+            73,
+            225
+          ],
+          "location_en": "Tanao Road",
+          "position": [
+            100.49848,
+            13.75318
+          ],
+          "radius_m": 311.608567630184
+        },
+        {
+          "camera_id": 414,
+          "density": 95.5,
+          "density_norm": 0.438,
+          "fill_color": [
+            233,
+            222,
+            166,
+            225
+          ],
+          "location_en": "Below/Under Phra Phuttha Yodfa Bridge (Memorial Bridge)",
+          "position": [
+            100.49792,
+            13.74018
+          ],
+          "radius_m": 258.80428796789045
+        },
+        {
+          "camera_id": 432,
+          "density": 104.74,
+          "density_norm": 0.489,
+          "fill_color": [
+            250,
+            224,
+            148,
+            225
+          ],
+          "location_en": "Pathum Wan  Intersection",
+          "position": [
+            100.52896,
+            13.73258
+          ],
+          "radius_m": 267.95497136810405
+        },
+        {
+          "camera_id": 500,
+          "density": 90.43,
+          "density_norm": 0.41,
+          "fill_color": [
+            224,
+            221,
+            176,
+            225
+          ],
+          "location_en": "Pra Tu Num Intersection",
+          "position": [
+            100.54103,
+            13.75001
+          ],
+          "radius_m": 253.79048483815663
+        },
+        {
+          "camera_id": 529,
+          "density": 21.28,
+          "density_norm": 0.029,
+          "fill_color": [
+            59,
+            134,
+            188,
+            225
+          ],
+          "location_en": "Henri Dunant Intersection",
+          "position": [
+            100.39461,
+            13.78462
+          ],
+          "radius_m": 185.30728714868468
+        },
+        {
+          "camera_id": 542,
+          "density": 73.3,
+          "density_norm": 0.316,
+          "fill_color": [
+            193,
+            219,
+            210,
+            225
+          ],
+          "location_en": "Chit Lom Intersection",
+          "position": [
+            100.54219,
+            13.73428
+          ],
+          "radius_m": 236.8257377149387
+        },
+        {
+          "camera_id": 546,
+          "density": 177.8,
+          "density_norm": 0.891,
+          "fill_color": [
+            228,
+            62,
+            45,
+            225
+          ],
+          "location_en": "Panichayakarn junction",
+          "position": [
+            100.51342,
+            13.76319
+          ],
+          "radius_m": 340.30768929625015
+        },
+        {
+          "camera_id": 556,
+          "density": 104.64,
+          "density_norm": 0.488,
+          "fill_color": [
+            250,
+            224,
+            148,
+            225
+          ],
+          "location_en": "Vajira Intersection",
+          "position": [
+            100.50988,
+            13.78123
+          ],
+          "radius_m": 267.85492118361975
+        },
+        {
+          "camera_id": 569,
+          "density": 197.69,
+          "density_norm": 1.0,
+          "fill_color": [
+            215,
+            25,
+            28,
+            225
+          ],
+          "location_en": "Jor Por Ror  Intersection",
+          "position": [
+            100.50763,
+            13.75996
+          ],
+          "radius_m": 360.0
+        },
+        {
+          "camera_id": 572,
+          "density": 15.93,
+          "density_norm": 0.0,
+          "fill_color": [
+            44,
+            123,
+            182,
+            225
+          ],
+          "location_en": "Jor Por Ror  Intersection",
+          "position": [
+            100.46178,
+            13.78583
+          ],
+          "radius_m": 180.0135841262396
+        },
+        {
+          "camera_id": 576,
+          "density": 165.61,
+          "density_norm": 0.824,
+          "fill_color": [
+            235,
+            84,
+            56,
+            225
+          ],
+          "location_en": "Bang Lamphu Intersection",
+          "position": [
+            100.4983,
+            13.76216
+          ],
+          "radius_m": 328.2395133423187
+        },
+        {
+          "camera_id": 595,
+          "density": 79.9,
+          "density_norm": 0.352,
+          "fill_color": [
+            205,
+            220,
+            197,
+            225
+          ],
+          "location_en": "Ban Khaek Juncion",
+          "position": [
+            100.49476,
+            13.73075
+          ],
+          "radius_m": 243.36431097992656
+        },
+        {
+          "camera_id": 599,
+          "density": 83.45,
+          "density_norm": 0.372,
+          "fill_color": [
+            211,
+            220,
+            190,
+            225
+          ],
+          "location_en": "Surasak Intersection",
+          "position": [
+            100.51926,
+            13.72309
+          ],
+          "radius_m": 246.87601444894037
+        },
+        {
+          "camera_id": 603,
+          "density": 104.4,
+          "density_norm": 0.487,
+          "fill_color": [
+            250,
+            224,
+            149,
+            225
+          ],
+          "location_en": "Silom-Naradhiwas Intersection",
+          "position": [
+            100.52797,
+            13.7262
+          ],
+          "radius_m": 267.6207802411329
+        },
+        {
+          "camera_id": 604,
+          "density": 104.38,
+          "density_norm": 0.487,
+          "fill_color": [
+            250,
+            224,
+            149,
+            225
+          ],
+          "location_en": "Silom-Naradhiwas Intersection",
+          "position": [
+            100.52776,
+            13.72629
+          ],
+          "radius_m": 267.5987257061172
+        },
+        {
+          "camera_id": 619,
+          "density": 102.49,
+          "density_norm": 0.476,
+          "fill_color": [
+            246,
+            223,
+            152,
+            225
+          ],
+          "location_en": "Pathum Wan  Intersection",
+          "position": [
+            100.53356,
+            13.73104
+          ],
+          "radius_m": 265.7306988420339
+        },
+        {
+          "camera_id": 630,
+          "density": 122.75,
+          "density_norm": 0.588,
+          "fill_color": [
+            250,
+            184,
+            117,
+            225
+          ],
+          "location_en": "Gesagomon Intersection",
+          "position": [
+            100.5244,
+            13.78334
+          ],
+          "radius_m": 285.79263511761104
+        },
+        {
+          "camera_id": 913,
+          "density": 140.86,
+          "density_norm": 0.687,
+          "fill_color": [
+            247,
+            138,
+            86,
+            225
+          ],
+          "location_en": "connect BMAcctv",
+          "position": [
+            100.50571,
+            13.74563
+          ],
+          "radius_m": 303.725070877512
+        },
+        {
+          "camera_id": 915,
+          "density": 80.48,
+          "density_norm": 0.355,
+          "fill_color": [
+            206,
+            220,
+            196,
+            225
+          ],
+          "location_en": "connect BMAcctv",
+          "position": [
+            100.49213,
+            13.72639
+          ],
+          "radius_m": 243.9373372316686
+        },
+        {
+          "camera_id": 938,
+          "density": 17.13,
+          "density_norm": 0.007,
+          "fill_color": [
+            47,
+            126,
+            183,
+            225
+          ],
+          "location_en": "connect BMAcctv",
+          "position": [
+            100.60591,
+            13.74761
+          ],
+          "radius_m": 181.19849022582102
+        },
+        {
+          "camera_id": 939,
+          "density": 17.09,
+          "density_norm": 0.006,
+          "fill_color": [
+            47,
+            125,
+            183,
+            225
+          ],
+          "location_en": "connect BMAcctv",
+          "position": [
+            100.62467,
+            13.76061
+          ],
+          "radius_m": 181.16429548504274
+        },
+        {
+          "camera_id": 1028,
+          "density": 82.49,
+          "density_norm": 0.366,
+          "fill_color": [
+            210,
+            220,
+            192,
+            225
+          ],
+          "location_en": "Red Bridge Intersection",
+          "position": [
+            100.52996,
+            13.79343
+          ],
+          "radius_m": 245.9206639276083
+        },
+        {
+          "camera_id": 1039,
+          "density": 178.75,
+          "density_norm": 0.896,
+          "fill_color": [
+            227,
+            60,
+            44,
+            225
+          ],
+          "location_en": "Near the police box on Rama 4 Road (Inbound)",
+          "position": [
+            100.50949,
+            13.75485
+          ],
+          "radius_m": 341.2440119630019
+        },
+        {
+          "camera_id": 1060,
+          "density": 104.82,
+          "density_norm": 0.489,
+          "fill_color": [
+            250,
+            224,
+            148,
+            225
+          ],
+          "location_en": "In front of Sai Panya School, Krung Kasem Road",
+          "position": [
+            100.51573,
+            13.74295
+          ],
+          "radius_m": 268.0344272021775
+        },
+        {
+          "camera_id": 1063,
+          "density": 160.87,
+          "density_norm": 0.797,
+          "fill_color": [
+            238,
+            93,
+            60,
+            225
+          ],
+          "location_en": "Opposite Chitralada Palace",
+          "position": [
+            100.51698,
+            13.76964
+          ],
+          "radius_m": 323.54180945208714
+        },
+        {
+          "camera_id": 1070,
+          "density": 109.53,
+          "density_norm": 0.515,
+          "fill_color": [
+            253,
+            217,
+            139,
+            225
+          ],
+          "location_en": "Footbridge near Soi Phahon Yothin 18/2 on Phahon Yothin Road",
+          "position": [
+            100.55705,
+            13.8085
+          ],
+          "radius_m": 272.69778213842847
+        },
+        {
+          "camera_id": 1071,
+          "density": 83.19,
+          "density_norm": 0.37,
+          "fill_color": [
+            211,
+            220,
+            190,
+            225
+          ],
+          "location_en": "Central barrier near Soi Phahon Yothin 18  on Kamphaeng Phet Road",
+          "position": [
+            100.5512,
+            13.79787
+          ],
+          "radius_m": 246.61996645265123
+        },
+        {
+          "camera_id": 1076,
+          "density": 79.95,
+          "density_norm": 0.352,
+          "fill_color": [
+            205,
+            220,
+            197,
+            225
+          ],
+          "location_en": "Footbridge near Soi Thoet Thai 21 on Ratchaphruek Road",
+          "position": [
+            100.48378,
+            13.71838
+          ],
+          "radius_m": 243.4101305155958
+        },
+        {
+          "camera_id": 1078,
+          "density": 72.2,
+          "density_norm": 0.31,
+          "fill_color": [
+            191,
+            219,
+            212,
+            225
+          ],
+          "location_en": "The flyover in front of Wat Suwan",
+          "position": [
+            100.50904,
+            13.72394
+          ],
+          "radius_m": 235.73293057866232
+        },
+        {
+          "camera_id": 1103,
+          "density": 69.0,
+          "density_norm": 0.292,
+          "fill_color": [
+            185,
+            218,
+            218,
+            225
+          ],
+          "location_en": "17/5000 Ratchada-Ratchaphruek Intersection",
+          "position": [
+            100.47907,
+            13.71564
+          ],
+          "radius_m": 232.56217764618162
+        },
+        {
+          "camera_id": 1112,
+          "density": 84.9,
+          "density_norm": 0.38,
+          "fill_color": [
+            214,
+            221,
+            187,
+            225
+          ],
+          "location_en": "Sutthisan Intersection",
+          "position": [
+            100.56173,
+            13.78924
+          ],
+          "radius_m": 248.31021197405744
+        },
+        {
+          "camera_id": 1132,
+          "density": 72.26,
+          "density_norm": 0.31,
+          "fill_color": [
+            191,
+            219,
+            212,
+            225
+          ],
+          "location_en": "The flyover in front of Wat Suwan",
+          "position": [
+            100.50916,
+            13.72395
+          ],
+          "radius_m": 235.79933943733025
+        },
+        {
+          "camera_id": 1188,
+          "density": 21.28,
+          "density_norm": 0.029,
+          "fill_color": [
+            59,
+            134,
+            188,
+            225
+          ],
+          "location_en": "Ratchathewi Intersection",
+          "position": [
+            100.40926,
+            13.78288
+          ],
+          "radius_m": 185.30730259839942
+        },
+        {
+          "camera_id": 1195,
+          "density": 57.36,
+          "density_norm": 0.228,
+          "fill_color": [
+            160,
+            209,
+            229,
+            225
+          ],
+          "location_en": "Near the police box on Mahai Sawan Road (Inbound)",
+          "position": [
+            100.48865,
+            13.70319
+          ],
+          "radius_m": 221.0439824442131
+        },
+        {
+          "camera_id": 1361,
+          "density": 175.76,
+          "density_norm": 0.879,
+          "fill_color": [
+            229,
+            66,
+            47,
+            225
+          ],
+          "location_en": "In front of The Bank of Thailand: BOT on Sam Sen Road",
+          "position": [
+            100.50265,
+            13.76854
+          ],
+          "radius_m": 338.28480082649855
+        },
+        {
+          "camera_id": 1362,
+          "density": 125.73,
+          "density_norm": 0.604,
+          "fill_color": [
+            250,
+            176,
+            112,
+            225
+          ],
+          "location_en": "Nakhon Chai Si Intersection",
+          "position": [
+            100.52839,
+            13.77619
+          ],
+          "radius_m": 288.7436571032931
+        },
+        {
+          "camera_id": 1368,
+          "density": 177.47,
+          "density_norm": 0.889,
+          "fill_color": [
+            228,
+            62,
+            45,
+            225
+          ],
+          "location_en": "Lan Phra Rup Intersection",
+          "position": [
+            100.51347,
+            13.76317
+          ],
+          "radius_m": 339.98245711933214
+        },
+        {
+          "camera_id": 1408,
+          "density": 93.02,
+          "density_norm": 0.424,
+          "fill_color": [
+            229,
+            222,
+            171,
+            225
+          ],
+          "location_en": "Central barrier in front of Cyber World Tower on Thiam Ruam Mit Road",
+          "position": [
+            100.57331,
+            13.76938
+          ],
+          "radius_m": 256.35054269147463
+        },
+        {
+          "camera_id": 1589,
+          "density": 169.57,
+          "density_norm": 0.845,
+          "fill_color": [
+            233,
+            77,
+            52,
+            225
+          ],
+          "location_en": "N/A",
+          "position": [
+            100.50886,
+            13.75196
+          ],
+          "radius_m": 332.1526127686054
+        },
+        {
+          "camera_id": 1804,
+          "density": 15.92,
+          "density_norm": 0.0,
+          "fill_color": [
+            44,
+            123,
+            182,
+            225
+          ],
+          "location_en": "On Nut Road",
+          "position": [
+            100.62955,
+            13.71021
+          ],
+          "radius_m": 180.0
+        },
+        {
+          "camera_id": 1815,
+          "density": 70.69,
+          "density_norm": 0.301,
+          "fill_color": [
+            188,
+            218,
+            215,
+            225
+          ],
+          "location_en": "Rama 9 Intersection",
+          "position": [
+            100.56481,
+            13.75599
+          ],
+          "radius_m": 234.23659514010322
+        }
+      ],
+      "getFillColor": "@@=fill_color",
+      "getLineColor": [
+        25,
+        25,
+        25,
+        190
+      ],
+      "getPosition": "@@=position",
+      "getRadius": "@@=radius_m",
+      "id": "kde-density",
+      "lineWidthMinPixels": 1,
+      "pickable": true,
+      "radiusMaxPixels": 20,
+      "radiusMinPixels": 6,
+      "stroked": true
+    }
+  ],
+  "mapProvider": "carto",
+  "mapStyle": "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ]
+};
+    const tooltip = {'html': '<b>Location:</b> {location_en}<br/><b>Camera ID:</b> {camera_id}<br/><b>KDE Density:</b> {density} (normalized: {density_norm})', 'style': {'backgroundColor': 'rgba(255, 255, 255, 0.96)', 'color': '#111111', 'fontFamily': 'system-ui, -apple-system, sans-serif', 'fontSize': '12px', 'padding': '8px 10px', 'borderRadius': '6px', 'border': '1px solid #cccccc'}};
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration,
+          });
+
+  </script>
+</html>
